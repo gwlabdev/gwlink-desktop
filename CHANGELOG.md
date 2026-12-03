@@ -6,6 +6,37 @@ All notable changes to GWlink are recorded here. Format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-02
+
+- Voronoi mesh engine 5 with progress, grid export for every mesher, EPSG:4326 data in local UTM, and grid fixes
+
+
+- GRID's Python script rebuilds the grid on screen, whatever meshed it. It
+  used to rebuild every grid with Triangle, so a vorflow, quadtree or
+  structured grid came back as other cells and refinement lines were lost.
+  Now vorflow reruns vorflow-engine on the exact request GWlink sent,
+  quadtree reruns GRIDGEN, a structured grid writes its DIS, and lloyd and
+  space2vor grids ship the cells GWlink built (`grid_disv.json`). The vorflow
+  and quadtree scripts say whether they got GWlink's cells.
+- Generating a mesh shows what runs, in words, with the time in each stage
+  and the total: Gmsh, each Lloyd pass, the Voronoi cells, GRIDGEN's steps,
+  the DISV, linking and drawing.
+- Meshes finish faster: the DISV is built once instead of three times, and
+  the quality report is computed after the mesh is on the map.
+- vorflow meshes grade each refinement layer at its own gradation (mesh
+  engine 5). Until now the smallest gradation of the recipe was used for
+  every layer, so a well at 1.3 next to rivers at 1.2 was graded at 1.2.
+  Recipes with a single gradation build the same mesh.
+- vorflow options in GRID: a line layer can be sent as points (default), a
+  line, or a barrier the cell faces follow; a polygon layer can embed its
+  edges; Advanced holds Lloyd iterations and the boundary cells. With them
+  vorflow's basic example, written with its own numbers (20 / 2 / 2 / 2 / 1),
+  gives the script's mesh.
+- vorflow sizes are vorflow's resolution (node spacing), sent as typed (mesh
+  engine 5). GWlink used to divide every size by 0.93, so regenerating a
+  saved vorflow recipe now gives about 6-9 % more cells; GRID says so when
+  it opens a grid meshed by an older engine. Other meshers are unchanged.
+
 ## [0.2.1] - 2026-11-22
 
 - Quadtree grids stay inside the domain and keep their holes (mesh engine 4), faster results and imports on large models, and the groundwork for the in-browser viewer
