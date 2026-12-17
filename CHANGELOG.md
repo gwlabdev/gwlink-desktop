@@ -6,6 +6,24 @@ All notable changes to GWlink are recorded here. Format follows
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-17
+
+- Vorflow meshes now match the reference vorflow grid, with MAW and package-removal fixes, Data Library and 3D viewer improvements, and the new gwlinkgrid browser edition.
+
+
+- vorflow: a line layer can be "Size only" (refines around the line without
+  embedding it) and GRID → Advanced sets the Gmsh smoothing steps and
+  optimization cycles, so vorflow's README banner (`make_splash.py`) can be
+  written as a GWlink recipe. Needs vorflow-engine 0.4.0 (contract 3); an
+  older engine refuses the request with its own message. Mesh engine 6: the
+  boundary reaches vorflow with every vertex as drawn, so a vorflow recipe
+  whose boundary has vertices on a straight side gains cells along it.
+- vorflow meshes are the same bits on macOS, Windows and GWlink Grid:
+  vorflow-engine 0.4.1 builds Gmsh with a correctly rounded atan2 in the
+  smoother, and GWlink Grid loads Shapely and Fiona with GEOS 3.14.1, the
+  desktop's GEOS. Mesh engine 8: vorflow vertices can move in the last bits
+  (the README banner: 23 vertices, at most 1.7e-13 m).
+
 ## [0.2.2] - 2026-12-02
 
 - Voronoi mesh engine 5 with progress, grid export for every mesher, EPSG:4326 data in local UTM, and grid fixes
@@ -20,9 +38,15 @@ All notable changes to GWlink are recorded here. Format follows
   and quadtree scripts say whether they got GWlink's cells.
 - Generating a mesh shows what runs, in words, with the time in each stage
   and the total: Gmsh, each Lloyd pass, the Voronoi cells, GRIDGEN's steps,
-  the DISV, linking and drawing.
+  the DISV, linking and drawing. Desktop and GWlink Grid alike.
 - Meshes finish faster: the DISV is built once instead of three times, and
   the quality report is computed after the mesh is on the map.
+- GWlink Grid: no estimated cell count above Generate; a warning only when a
+  mesh comes near the largest one measured in the browser.
+- GWlink Grid builds quadtree grids in the browser: GRIDGEN runs as
+  gridgen.wasm in the mesher Worker and gives the same mesh as desktop, byte
+  for byte. GRID offers quadtree with the desktop's controls, and the size
+  readout quotes quadtree's own measured times.
 - vorflow meshes grade each refinement layer at its own gradation (mesh
   engine 5). Until now the smallest gradation of the recipe was used for
   every layer, so a well at 1.3 next to rivers at 1.2 was graded at 1.2.
