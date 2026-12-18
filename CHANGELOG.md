@@ -6,6 +6,11 @@ All notable changes to GWlink are recorded here. Format follows
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-18
+
+- MFUSG import fixes (georeference without GSF, choose the .nam, drains that start after SP1) and the mesh stays visible when zoomed out
+
+
 ## [0.2.3] - 2026-12-17
 
 - Vorflow meshes now match the reference vorflow grid, with MAW and package-removal fixes, Data Library and 3D viewer improvements, and the new gwlinkgrid browser edition.
