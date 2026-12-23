@@ -6,6 +6,11 @@ All notable changes to GWlink are recorded here. Format follows
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-23
+
+- The mesh loads right away when you zoom while a boundary source is open, with a notice if it is still loading, and MFUSG and MODFLOW-2005 models with empty packages now import
+
+
 ## [0.2.4] - 2026-12-18
 
 - MFUSG import fixes (georeference without GSF, choose the .nam, drains that start after SP1) and the mesh stays visible when zoomed out
